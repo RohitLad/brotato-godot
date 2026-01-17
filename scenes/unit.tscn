@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://bd6i35uga848o"]
+
+[ext_resource type="Texture2D" uid="uid://devt2xbk78rej" path="res://assets/sprites/shadow.png" id="1_k673f"]
+[ext_resource type="Texture2D" uid="uid://cproxhccob85g" path="res://assets/sprites/Players/Player_1.png" id="2_1jvru"]
+
+[sub_resource type="Animation" id="Animation_gic7v"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_tb304"]
+resource_name = "move"
+
+[sub_resource type="Animation" id="Animation_ruro2"]
+resource_name = "die"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e8hdl"]
+_data = {
+&"die": SubResource("Animation_ruro2"),
+&"idle": SubResource("Animation_gic7v"),
+&"move": SubResource("Animation_tb304")
+}
+
+[node name="Unit" type="Node2D"]
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Shadow" type="Sprite2D" parent="Visuals"]
+position = Vector2(1498, 1415)
+texture = ExtResource("1_k673f")
+
+[node name="Sprite" type="Sprite2D" parent="Visuals"]
+position = Vector2(1473, 1298)
+texture = ExtResource("2_1jvru")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_e8hdl")
+}
